@@ -62,7 +62,7 @@ export function joinPresent(parts: Array<string | undefined | null>, separator =
  * Computes section visibility so sections and navbar links share one source of truth.
  */
 export function getSectionVisibility(content: SiteContent): Record<SectionId, boolean> {
-  const { site, results, about, projects, moreWork, skills, research, contact } = content;
+  const { site, results, about, projects, skills, research, contact } = content;
 
   const hasHeroResults =
     presentList(results, (item) => isPresent(item.metric) || isPresent(item.label)).length > 0;
@@ -82,9 +82,7 @@ export function getSectionVisibility(content: SiteContent): Record<SectionId, bo
       projects,
       (project) =>
         isPresent(project.title) || isPresent(project.intro) || isPresent(project.description)
-    ).length > 0 ||
-    presentList(moreWork, (item) => isPresent(item.title) || isPresent(item.description)).length >
-      0;
+    ).length > 0;
 
   const hasSkills =
     presentList(

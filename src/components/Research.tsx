@@ -46,7 +46,21 @@ export function Research({ visibleSections }: ResearchProps) {
               return (
                 <article key={entry.id} className="research__entry">
                   {meta ? <p className="research__meta">{meta}</p> : null}
-                  {title ? <h3 className="research__title">{title}</h3> : null}
+                  {title ? (
+                    <h3 className="research__title">
+                      {presentText(entry.link) ? (
+                        <a
+                          href={presentText(entry.link) ?? undefined}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {title}
+                        </a>
+                      ) : (
+                        title
+                      )}
+                    </h3>
+                  ) : null}
                   {supervisors.length > 0 ? (
                     <p className="research__supervisors">
                       {ui.research.supervisorsLabel}: {supervisors.join(', ')}

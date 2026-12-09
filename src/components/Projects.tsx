@@ -1,6 +1,5 @@
 import { siteContent, type SectionId } from '../content/siteContent';
-import { isPresent, presentList, presentText } from '../utils/content';
-import { useReveal } from '../utils/useReveal';
+import { isPresent, presentList } from '../utils/content';
 import { ProjectShowcase } from './ProjectShowcase';
 
 interface ProjectsProps {
@@ -8,23 +7,16 @@ interface ProjectsProps {
 }
 
 export function Projects({ visibleSections }: ProjectsProps) {
-  const { ref: moreWorkRef, isVisible: moreWorkVisible } = useReveal<HTMLDivElement>();
-
   if (!visibleSections.projects) {
     return null;
   }
 
-  const { projects, moreWork, ui } = siteContent;
+  const { projects, ui } = siteContent;
   const visibleProjects = presentList(
     projects,
     (project) =>
       isPresent(project.title) || isPresent(project.intro) || isPresent(project.description)
   );
-  const visibleMoreWork = presentList(
-    moreWork,
-    (item) => isPresent(item.title) || isPresent(item.description)
-  );
-
   return (
     <section id="projects" className="section" aria-labelledby="projects-heading">
       <div className="container">
@@ -43,33 +35,6 @@ export function Projects({ visibleSections }: ProjectsProps) {
           </div>
         ) : null}
 
-        {visibleMoreWork.length > 0 ? (
-          <div
-            ref={moreWorkRef}
-            className={`more-work reveal${moreWorkVisible ? ' is-visible' : ''}`}
-          >
-            <h3 className="more-work__heading">{ui.projects.moreWorkHeading}</h3>
-            <ul className="more-work__list">
-              {visibleMoreWork.map((item) => {
-                const title = presentText(item.title);
-                const context = presentText(item.context);
-                const description = presentText(item.description);
-
-                return (
-                  <li key={item.id} className="more-work__item">
-                    <div className="more-work__header">
-                      {title ? <h4 className="more-work__title">{title}</h4> : null}
-                      {context ? <span className="more-work__context">{context}</span> : null}
-                    </div>
-                    {description ? (
-                      <p className="more-work__description">{description}</p>
-                    ) : null}
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ) : null}
       </div>
     </section>
   );

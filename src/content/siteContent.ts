@@ -19,13 +19,6 @@ export interface ProjectItem {
   imageAlt?: string;
 }
 
-export interface MoreWorkItem {
-  id: string;
-  title: string;
-  context: string;
-  description: string;
-}
-
 export interface SkillGroup {
   category: string;
   items: string[];
@@ -34,6 +27,7 @@ export interface SkillGroup {
 export interface ResearchEntry {
   id: string;
   title: string;
+  link: string;
   context: string;
   dates: string;
   supervisors: string[];
@@ -86,7 +80,6 @@ export interface SiteContent {
       heading: string;
       measuredResultsLabel: string;
       viewProjectLabel: string;
-      moreWorkHeading: string;
       artworkLabelPrefix: string;
     };
     skills: {
@@ -121,7 +114,6 @@ export interface SiteContent {
     photo: string;
   };
   projects: ProjectItem[];
-  moreWork: MoreWorkItem[];
   skills: SkillGroup[];
   research: {
     entries: ResearchEntry[];
@@ -181,8 +173,7 @@ export const siteContent: SiteContent = {
       eyebrow: 'Selected Work',
       heading: 'Projects',
       measuredResultsLabel: 'Measured results',
-      viewProjectLabel: 'View repository',
-      moreWorkHeading: 'More work',
+      viewProjectLabel: 'Open project',
       artworkLabelPrefix: 'Abstract geometric artwork for',
     },
     skills: {
@@ -242,7 +233,7 @@ export const siteContent: SiteContent = {
       'Team Lead, MarsXplorers (ISRO Robotics Championship 2025)',
       'Mentor, Student Mentorship Program, IIT Indore (Aug 2024-present)',
     ],
-    photo: 'TODO: path to profile photo',
+    photo: 'images/Profile Picture.jpg',
   },
   projects: [
     {
@@ -257,7 +248,8 @@ export const siteContent: SiteContent = {
         'Trained YOLO-OBB and SegFormer models on drone imagery. Developed GPS-aware multi-object tracking (Kalman filter, re-identification) with anomaly detection. Cut inference latency about 3.8x with TensorRT FP16 and deployed via Flask for cloud-based field analysis.',
       measuredResults: '',
       tags: ['YOLO-OBB', 'SegFormer', 'TensorRT FP16', 'Kalman filter', 'Flask'],
-      image: '',
+      image: 'images/Aeronica.png',
+      imageAlt: 'Drone imagery with AI-detected canal anomalies highlighted',
       link: '',
     },
     {
@@ -271,8 +263,9 @@ export const siteContent: SiteContent = {
         'YOLOv11s detector reaching 0.635 mAP@50 and 0.407 mAP@50-95 on 128 unseen images. An iterative pseudo-labeling pipeline scaled annotations from 100 to about 850 images with little manual labeling. Crater depth and d/D estimated from imaging metadata and shadow geometry.',
       measuredResults: '',
       tags: ['YOLOv11s', 'Chandrayaan-2 OHRC', 'pseudo-labeling', 'shadow geometry'],
-      link: 'TODO: GitHub repo URL',
-      image: 'TODO: detection output',
+      link: 'https://drive.google.com/file/d/1q1BQzvSmGIQ7hM9HMENl6IKvIu8igt3U/view?usp=sharing',
+      image: 'images/Lunar Crater Detection.png',
+      imageAlt: 'Lunar crater imagery alongside YOLO detection results',
     },
     {
       id: 'sarica',
@@ -285,8 +278,9 @@ export const siteContent: SiteContent = {
         'Built two versions of a model that translates SAR imagery to optical and the reverse, and proposed a variant for live SAR feeds.',
       measuredResults: 'TODO: add metric and dataset',
       tags: ['SAR', 'optical imagery', 'deep learning'],
-      link: '',
-      image: 'TODO: add project image',
+      link: 'https://docs.google.com/document/d/1Pytl_nVMH0N95Oq4HIJUwLiBNgDsJ9nTD7xmMhNhuB8/edit?tab=t.0#heading=h.jzgojx32y7m5',
+      image: 'images/SARICA.png',
+      imageAlt: 'SAR imagery, optical references, and generated optical translations',
     },
     {
       id: 'marsxplorers-drone',
@@ -301,8 +295,9 @@ export const siteContent: SiteContent = {
         'Led planning and resource inventory, and set up simulation support for testing configuration and software. Built a No-GPS quadcopter with visual navigation and safe-spot recognition. Top 37 nationwide in the qualification round.',
       measuredResults: '',
       tags: ['ArduPilot', 'ROS', 'Gazebo', 'visual navigation'],
-      link: '',
-      image: 'TODO: add project image',
+      link: 'https://docs.google.com/document/d/1QuGUSv-_mmeBReOcVVjd7RvuVsbpU0nFWhv47Kovrxc/edit?usp=sharing',
+      image: 'images/MarsXplorer Drone.png',
+      imageAlt: 'MarsXplorers drone platform with onboard electronics',
     },
     {
       id: 'moon-surface-mapper',
@@ -316,24 +311,38 @@ export const siteContent: SiteContent = {
         'Classified heavy elements from XRF spectra using Gaussian fits on FITS data, and contributed to a lunar map of resource-rich areas.',
       measuredResults: '',
       tags: ['XRF', 'FITS', 'Astropy'],
-      link: '',
-      image: 'TODO: add project image',
-    },
-  ],
-  moreWork: [
-    {
-      id: 'irrigation-line-follower',
-      title: 'Irrigation Line Follower Robot',
-      context: 'Makerspace course project, Feb-Apr 2024',
-      description:
-        'Designed and simulated circuits (Tina TI), built an IR-sensor line follower, fabricated the PCB in EasyEDA.',
+      link: 'https://docs.google.com/document/d/19EzjeW2RLHQ-vqFjBq8DjL4p-hF7CXJ1rNEJaaH6ilc/edit?usp=sharing',
+      image: '',
     },
     {
       id: 'celestial-seeker',
       title: 'Celestial Seeker',
-      context: 'VSSC internship selection project, Dec 2024',
+      context: 'VSSC internship selection project',
+      dates: 'Dec 2024',
+      category: 'Space data and astronomy',
+      intro:
+        'Turning FITS astronomical data into images and identifying objects from their luminosity, then predicting an orbit from orbital data in Python.',
       description:
-        "Processed FITS imagery with Astropy and predicted the Moon's orbit from TLE data in Python.",
+        'Processed .fits files with Astropy to form images and identify astronomical objects based on their luminous nature. Used TLE data in Python to predict an orbit.',
+      tags: ['Python', 'Astropy', 'FITS', 'TLE', 'orbit prediction'],
+      link: 'https://github.com/jhadhriti/Celestial-Seeker',
+      image: 'images/Celestial Seeker.png',
+      imageAlt: 'Three-dimensional satellite orbit plot with several satellite paths',
+    },
+    {
+      id: 'irrigation-line-follower',
+      title: 'Irrigation Line Follower Robot',
+      context: 'Makerspace course project',
+      dates: 'Feb-Apr 2024',
+      category: 'Electronics and robotics',
+      intro:
+        'A line-following robot with IR sensors, adapted for irrigation use, built from circuit design through PCB fabrication.',
+      description:
+        'Designed circuits to test components using Tina TI and simulated them with breadboard connections. Designed and assembled a line follower robot that navigates with IR sensors, modified for irrigation work. Fabricated a printed circuit board using EasyEDA for easier integration.',
+      tags: ['Tina TI', 'EasyEDA', 'IR sensors', 'PCB design', 'circuit simulation'],
+      link: 'https://docs.google.com/document/d/1W6Mz-8HMxmAii8WuA2ql30pYnpnj8XtxgoVeyCJWiJ8/edit?usp=sharing',
+      image: 'images/Irrigation Line Follower Robot.png',
+      imageAlt: 'Irrigation line-following robot with a water container and circuit board',
     },
   ],
   skills: [
@@ -365,6 +374,7 @@ export const siteContent: SiteContent = {
       {
         id: 'ionospheric-solar-flares',
         title: 'Ionospheric Response to Solar Flares: A Three-Dimensional Investigation',
+        link: 'https://drive.google.com/file/d/1AIGPYs4JRA-sNteRVe9C-wxZeVmD7Wn7/view?usp=sharing',
         context: 'B.Tech Project',
         dates: 'Aug 2026-present',
         supervisors: [

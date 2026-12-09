@@ -39,7 +39,7 @@ export function About({ visibleSections }: AboutProps) {
             {photo ? (
               <figure className="about__photo-figure">
                 <img
-                  src={photo}
+                  src={`${import.meta.env.BASE_URL}${photo}`}
                   alt={ui.about.photoAlt}
                   className="about__photo"
                   loading="lazy"
